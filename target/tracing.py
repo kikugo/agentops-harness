@@ -1,5 +1,6 @@
 """OTLP tracing to Langfuse, shared by the adapter and the C1 entrypoint.
 
+Only the adapter talks to Langfuse, through target/trace_masking.py; C1 exports to the adapter.
 Off unless OTEL_EXPORTER_OTLP_TRACES_ENDPOINT is set, so tests and plain runs export nothing.
 Docs: langfuse.com/integrations/native/opentelemetry (HTTP only, Basic auth in
 OTEL_EXPORTER_OTLP_TRACES_HEADERS, langfuse.* attributes, baggage on every span).
@@ -14,6 +15,10 @@ from opentelemetry.sdk.trace import SpanProcessor, TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor, SpanExporter
 
 ENDPOINT_VAR = "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT"
+HEADERS_VAR = "OTEL_EXPORTER_OTLP_TRACES_HEADERS"
+LANGFUSE_PATH = "/api/public/otel"
+
+
 def langfuse_keys(key: str) -> bool:
     return key.startswith("langfuse.")
 
@@ -44,10 +49,20 @@ def build_provider(service_name: str, exporter: SpanExporter) -> TracerProvider:
 
 
 def setup(service_name: str, exporter: SpanExporter | None = None) -> bool:
-    """Install a global provider exporting to Langfuse. Returns False (no-op) when unconfigured."""
+    """Install a global provider. Returns False (no-op) when unconfigured.
+
+    Without an exporter, spans go as they are to the endpoint in the environment, so that
+    endpoint must be the adapter: sending raw spans straight to Langfuse is refused.
+    """
     if exporter is None:
-        if not os.environ.get(ENDPOINT_VAR):
+        endpoint = os.environ.get(ENDPOINT_VAR)
+        if not endpoint:
             return False
+        if LANGFUSE_PATH in endpoint:
+            raise ValueError(
+                f"{ENDPOINT_VAR} points at Langfuse, which would store unmasked personal data; "
+                "point it at the adapter's /v1/traces"
+            )
         from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
 
         exporter = OTLPSpanExporter()  # endpoint and headers from the OTEL_* env vars
