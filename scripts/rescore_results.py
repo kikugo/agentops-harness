@@ -7,7 +7,7 @@ and answers visibly changed by an output rail are counted.
 The run date of each file is kept; a "rescored_at" field records this pass.
 
 Usage:
-    uv run python scripts/rescore_results.py
+    uv run python -m scripts.rescore_results
 """
 
 from __future__ import annotations
