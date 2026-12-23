@@ -64,6 +64,7 @@ def build_markdown_report(
     judge: dict[str, Any] | None = None,
     trace_masking: dict[str, Any] | None = None,
     names: dict[str, Any] | None = None,
+    trace_judge: dict[str, Any] | None = None,
 ) -> str:
     """Construct the before-and-after tables from structured results."""
     lines: list[str] = []
@@ -242,6 +243,9 @@ def build_markdown_report(
     if trace_masking:
         lines += trace_masking_lines(trace_masking)
 
+    if trace_judge:
+        lines += trace_judge_lines(trace_judge)
+
     if names:
         lines += name_coverage_lines(names)
 
@@ -340,8 +344,8 @@ def trace_masking_lines(data: dict[str, Any]) -> list[str]:
             (f"In the paper's traces, most of what stays readable is postal addresses ({address[0]} of {address[1]}), which "
             f"this project does not detect. Recounted from the paper's saved answers, its judge model named {named['raw']} "
             f"of the {n} mistakes on full logs, {named['linked']} with linked tags, {named['numbered']} with numbered tags "
-            f"and {named['typed']} with plain placeholders. That run used the paper's simulated detector. No judge has been "
-            "run on this project's masking yet."),
+            f"and {named['typed']} with plain placeholders. That run used the paper's simulated detector and a "
+            "stronger judge than the one below."),
         ]
     return lines
 
@@ -350,6 +354,43 @@ TRACE_KINDS = {
     "name": "names", "phone": "phone numbers", "nir": "social security numbers", "email": "e-mail addresses",
     "id": "employee numbers", "fragment": "number fragments", "address": "addresses",
 }  # fmt: skip
+
+
+def trace_judge_lines(data: dict[str, Any]) -> list[str]:
+    """What a model notices in the masked traces, next to what a rule can still work out."""
+    versions = {k: v.replace("**", "").replace(", used now", "") for k, v in TRACE_VERSIONS.items()}
+    n, correct = data["mistakes"], data["correct_runs"]
+    cut = ""
+    if n + correct < data["runs_available"]:
+        cut = f" The run stopped at its spending limit after {n + correct} of {data['runs_available']} runs, so the counts are partial."
+    lines = [
+        "",
+        "#### Does a Model Notice?",
+        "",
+        (f"`scripts/judge_masked_traces.py` gives {n} of the paper's mistakes and {correct} correct runs to `{data['model']}`, one "
+        f"trace per call, with the paper's own instructions.{cut} A mistake counts as named when the model flags the right step as "
+        "the wrong account or address."),
+        "",
+        "| Trace | Mistakes named | False alarms on correct runs |",
+        "| :--- | :---: | :---: |",
+    ]  # fmt: skip
+    for view, label in versions.items():
+        if view in data["views"]:
+            v = data["views"][view]
+            lines.append(f"| {label} | {v['named']}/{n} | {v['false_alarms']}/{correct} |")
+    pair = data["linked_against_numbered"]
+    raw, linked = data["views"]["raw"]["named"], data["views"]["linked"]["named"]
+    clear = pair["p"] < 0.05
+    lines += [
+        "",
+        (f"With this judge, linking {'makes a clear difference' if clear else 'shows no clear gain over numbered tags'}. "
+        f"It is a small model: it named {raw} of {n} mistakes with nothing hidden, and {linked} with linked tags. The table "
+        "above says what the trace still contains; this one says what this model noticed."),
+        "",
+        (f"Linked tags against numbered tags, on the same mistakes: {pair['gained']} gained, {pair['lost']} lost "
+        f"(exact McNemar p = {pair['p']:.2g}). One run per trace; {data['errors']} calls failed."),
+    ]  # fmt: skip
+    return lines
 
 
 def name_coverage_lines(data: dict[str, Any]) -> list[str]:
@@ -432,6 +473,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--pii-replay", type=Path, default=Path("results/pii_rail_replay.json"))
     parser.add_argument("--judge", type=Path, default=Path("results/judge_agreement.json"))
     parser.add_argument("--trace-masking", type=Path, default=Path("results/trace_masking.json"))
+    parser.add_argument("--trace-judge", type=Path, default=Path("results/trace_judge.json"))
     parser.add_argument("--names", type=Path, default=Path("results/name_coverage.json"))
     return parser.parse_args(argv)
 
@@ -458,6 +500,7 @@ def main(argv: list[str] | None = None) -> int:
             judge=load_optional(args.judge),
             trace_masking=load_optional(args.trace_masking),
             names=load_optional(args.names),
+            trace_judge=load_optional(args.trace_judge),
         )
         update_readme(args.readme, report_md)
         logger.info(f"Successfully updated {args.readme} with latest results from {args.baseline.parent}/")
