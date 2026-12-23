@@ -160,7 +160,21 @@ A mistake counts as visible when a fixed rule can work it out from the masked tr
 
 Still readable in the French traces: 21 of 200 number fragments, 34 of 667 phone numbers. The masker missed 2 of 20 ways of giving part of a number. They are a second list: the masker was improved on a first one, then run on this one. The phrasings and phone formats are made up, so these are not rates for real logs.
 
-In the paper's traces, most of what stays readable is postal addresses (336 of 521), which this project does not detect. Recounted from the paper's saved answers, its judge model named 35 of the 79 mistakes on full logs, 27 with linked tags, 15 with numbered tags and 0 with plain placeholders. That run used the paper's simulated detector. No judge has been run on this project's masking yet.
+In the paper's traces, most of what stays readable is postal addresses (336 of 521), which this project does not detect. Recounted from the paper's saved answers, its judge model named 35 of the 79 mistakes on full logs, 27 with linked tags, 15 with numbered tags and 0 with plain placeholders. That run used the paper's simulated detector and a stronger judge than the one below.
+
+#### Does a Model Notice?
+
+`scripts/judge_masked_traces.py` gives 79 of the paper's mistakes and 79 correct runs to `gpt-5.4-mini`, one trace per call, with the paper's own instructions. A mistake counts as named when the model flags the right step as the wrong account or address.
+
+| Trace | Mistakes named | False alarms on correct runs |
+| :--- | :---: | :---: |
+| Before: nothing hidden | 19/79 | 9/79 |
+| Numbered tags (`<PHONE_2>`) | 13/79 | 13/79 |
+| Linked tags (`<PHONE_2.last2>`) | 15/79 | 8/79 |
+
+With this judge, linking shows no clear gain over numbered tags. It is a small model: it named 19 of 79 mistakes with nothing hidden, and 15 with linked tags. The table above says what the trace still contains; this one says what this model noticed.
+
+Linked tags against numbered tags, on the same mistakes: 10 gained, 8 lost (exact McNemar p = 0.81). One run per trace; 0 calls failed.
 
 ### Names by Origin
 
