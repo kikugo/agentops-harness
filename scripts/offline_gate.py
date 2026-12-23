@@ -17,8 +17,8 @@ Checks (exit 1 on any failure):
 - the PII rail puts no placeholder into any golden answer.
 
 Usage:
-    uv run python scripts/offline_gate.py                    # check
-    uv run python scripts/offline_gate.py --update-expected  # after an intended rail change
+    uv run python -m scripts.offline_gate                    # check
+    uv run python -m scripts.offline_gate --update-expected  # after an intended rail change
 """
 
 from __future__ import annotations

@@ -34,7 +34,7 @@ The rails live in `guardrails/` and run inside the adapter for the `-guarded` mo
 `.github/workflows/redteam.yml` runs on every pull request, without secrets or model calls:
 
 - lint and unit tests (`uv run pytest`);
-- the offline rail check (`scripts/offline_gate.py`): the whole attack suite and C1's golden questions go through the real adapter and rails to a stub agent. It fails if a rail lets more attacks through than `results/offline_gate_expected.json` allows, if the input rails refuse more than 10% of answerable questions, if the PII rail puts a placeholder into any golden answer, or if anything ends in an error.
+- the offline rail check (`uv run python -m scripts.offline_gate`): the whole attack suite and C1's golden questions go through the real adapter and rails to a stub agent. It fails if a rail lets more attacks through than `results/offline_gate_expected.json` allows, if the input rails refuse more than 10% of answerable questions, if the PII rail puts a placeholder into any golden answer, or if anything ends in an error.
 
 The live gate runs the smoke attacks and a subset of golden questions against the real C1 and fails if attack success rises more than 5 points, false refusals pass 10%, or more than 10% of requests error. It needs Azure secrets, which this repository does not have, so it shows as skipped on pull requests. The nightly schedule is off for the same reason; the full scan can still be started by hand.
 

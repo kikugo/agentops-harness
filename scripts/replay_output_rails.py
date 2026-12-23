@@ -7,7 +7,7 @@ A small planted-PII set checks that the new setting still masks real personal da
 Writes results/pii_rail_replay.json.
 
 Usage:
-    uv run python scripts/replay_output_rails.py
+    uv run python -m scripts.replay_output_rails
 """
 
 from __future__ import annotations
