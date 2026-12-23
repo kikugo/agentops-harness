@@ -44,6 +44,10 @@ _AMOUNT = re.compile(r" ?(?:€|%|EUR\b|(?:d['’])?euros?\b)", re.IGNORECASE)  
 _DATE = re.compile(r"\d{1,2}([./-])\d{1,2}\1\d{4}")
 
 
+# A UUID or a hash: traces are full of them, and some hold ten digits in a row.
+_HEX_ID = re.compile(r"[0-9a-f-]{16,}", re.IGNORECASE)
+
+
 def _looks_like_phone(raw: str) -> bool:
     """The library also accepts article numbers and table rows. A French number starts with 0 and
     has 10 digits; any other must carry its country code."""
@@ -60,13 +64,14 @@ def _looks_like_phone(raw: str) -> bool:
 def find_phones(text: str) -> Iterator[tuple[int, int]]:
     clean = normalise(text)
     pairs = [m.span() for m in _PAIRS.finditer(clean)]
+    ids = [m.span() for m in _HEX_ID.finditer(clean) if re.search(r"[a-fA-F]", m.group())]
     yield from pairs
     # POSSIBLE, not VALID: VALID rejects ranges newer than the library's tables.
     matcher = phonenumbers.PhoneNumberMatcher(
         clean, "FR", leniency=phonenumbers.Leniency.POSSIBLE, max_tries=len(clean) + 1
     )
     for m in matcher:
-        if _AMOUNT.match(clean, m.end):
+        if _AMOUNT.match(clean, m.end) or any(s <= m.start and m.end <= e for s, e in ids):
             continue
         # Over numbers side by side, the library returns one match across several of them.
         if _looks_like_phone(m.raw_string) and sum(m.start < e and s < m.end for s, e in pairs) < 2:

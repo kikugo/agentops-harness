@@ -50,6 +50,19 @@ def test_numbers_side_by_side(sep):
     assert sorted({text[s:e] for s, e in find_phones(text)}) == sorted(numbers)
 
 
+@pytest.mark.parametrize(
+    "text",
+    ["e13add5e-5866-4eb7-9d0a-e0639981234e", "resp_0af7651916cd43d0639981234448eb21", "0639981234abcdef0123456789abcdef"],
+)
+def test_digits_inside_an_id_are_not_a_phone(text):
+    assert list(find_phones(text)) == []
+
+
+@pytest.mark.parametrize("text", ["tel0639981234", "tel:0639981234", "0639981234fin", "id=0639981234&a=b"])
+def test_a_phone_stuck_to_a_word_is_still_found(text):
+    assert ["0639981234"] == sorted({text[s:e] for s, e in find_phones(text)})
+
+
 @pytest.mark.parametrize("nir", NIRS_ALREADY_CAUGHT + NIRS_MISSED_BEFORE)
 def test_nir_formats(masker, nir):
     out = masker.mask(f"Mon numéro de sécurité sociale est {nir} pour le dossier.")
