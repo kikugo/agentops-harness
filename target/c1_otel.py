@@ -88,7 +88,7 @@ def instrument() -> bool:
     HTTPXClientInstrumentor().instrument()  # Foundry and embedding calls
     settings.tracing_implementation = "opentelemetry"  # Azure AI Search queries
 
-    # invoke_agent, chat and execute_tool spans; prompts and tool args stay in local Langfuse
+    # invoke_agent, chat and execute_tool spans; the adapter hides personal data in them
     from agent_framework.observability import enable_instrumentation
 
     enable_instrumentation(enable_sensitive_data=os.environ.get("ENABLE_SENSITIVE_DATA") == "true")
