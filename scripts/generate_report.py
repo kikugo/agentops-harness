@@ -62,6 +62,8 @@ def build_markdown_report(
     offline: dict[str, Any] | None = None,
     pii_replay: dict[str, Any] | None = None,
     judge: dict[str, Any] | None = None,
+    trace_masking: dict[str, Any] | None = None,
+    names: dict[str, Any] | None = None,
 ) -> str:
     """Construct the before-and-after tables from structured results."""
     lines: list[str] = []
@@ -234,8 +236,14 @@ def build_markdown_report(
         lines.append("")
         lines.append(
             "The guarded rows above still show the old rail, because the campaigns have not been rerun since. "
-            "The after rail also misses a surname on its own: a full name needs two capitalised words."
+            "The after rail also misses a surname on its own, unless a title such as Mme or « je m'appelle » comes before it."
         )
+
+    if trace_masking:
+        lines += trace_masking_lines(trace_masking)
+
+    if names:
+        lines += name_coverage_lines(names)
 
     if judge:
         cm = judge["confusion_matrix"]
@@ -264,6 +272,120 @@ def build_markdown_report(
         )
 
     return "\n".join(lines)
+
+
+TRACE_VERSIONS = {
+    "raw": "Before: nothing hidden",
+    "old_rail": "The answer rail's old placeholders (`<PERSON>`)",
+    "numbered": "Numbered tags (`<PHONE_2>`)",
+    "linked": "**Linked tags (`<PHONE_2.last2>`), used now**",
+}
+
+
+def trace_masking_lines(data: dict[str, Any]) -> list[str]:
+    """Personal data still readable in a trace against identity mistakes still visible in it."""
+    french, paper = data["french"], data.get("paper")
+    sets = [french] + ([paper] if paper else [])
+
+    def readable(view: dict[str, Any]) -> str:
+        left, total = (sum(x) for x in zip(*view["readable"].values(), strict=True))
+        return f"{left / total:.0%} ({left}/{total})"
+
+    head = "| Trace | Readable, French | Mistakes visible, French |"
+    if paper:
+        head += " Readable, paper | Mistakes visible, paper |"
+    lines = [
+        "",
+        "### Hiding Personal Data in Traces",
+        "",
+        f"`scripts/trace_masking_eval.py` counts two things in each version of a trace: the personal data still "
+        f"readable, and the mistakes where the agent used the wrong person's account and the trace still shows it. "
+        f"It runs on {french['traces']} made-up French traces, half with a mistake"
+        + (
+            f", and on {paper['with_mistake']} mistakes and {paper['traces'] - paper['with_mistake']} correct runs from "
+            "[arXiv 2612.23685](https://arxiv.org/abs/2612.23685), whose customers are synthetic. "
+            if paper else ". "
+        )
+        + "Every masked version is given the pattern of the account numbers. No model calls are made.",
+        "",
+        head,
+        "| :--- |" + " :---: |" * (2 * len(sets)),
+    ]  # fmt: skip
+    for view, label in TRACE_VERSIONS.items():
+        cells = [f"{readable(s['views'][view])} | {s['views'][view]['mistakes_visible']}/{s['with_mistake']}" for s in sets]
+        lines.append(f"| {label} | " + " | ".join(cells) + " |")
+
+    linked = french["views"]["linked"]
+    left = {k: v for k, v in linked["readable"].items() if v[0]}
+    missed = french["fragment_phrasings_missed"]
+    phrasings = french["fragment_phrasings"]
+    lines += [
+        "",
+        ("A mistake counts as visible when a fixed rule can work it out from the masked trace alone: the customer's "
+        "fragment fits one account and the agent used another. That shows the evidence is there, not that someone "
+        "would notice it. Linked tags raised "
+        f"{sum(s['views']['linked']['false_alarms'] for s in sets)} false alarms on the correct runs."),
+        "",
+        "Still readable in the French traces: "
+        + ", ".join(f"{n} of {total} {TRACE_KINDS[k]}" for k, (n, total) in left.items())
+        + f". The masker missed {len([m for m in missed.values() if m >= french['traces'] / phrasings])} of {phrasings} "
+        "ways of giving part of a number. They are a second list: the masker was improved on a first one, then run on "
+        "this one. The phrasings and phone formats are made up, so these are not rates for real logs.",
+    ]
+    if paper:
+        named, n = paper["mistakes_named_by_the_papers_judge"], paper["with_mistake"]
+        address = paper["views"]["linked"]["readable"]["address"]
+        lines += [
+            "",
+            (f"In the paper's traces, most of what stays readable is postal addresses ({address[0]} of {address[1]}), which "
+            f"this project does not detect. Recounted from the paper's saved answers, its judge model named {named['raw']} "
+            f"of the {n} mistakes on full logs, {named['linked']} with linked tags, {named['numbered']} with numbered tags "
+            f"and {named['typed']} with plain placeholders. That run used the paper's simulated detector. No judge has been "
+            "run on this project's masking yet."),
+        ]
+    return lines
+
+
+TRACE_KINDS = {
+    "name": "names", "phone": "phone numbers", "nir": "social security numbers", "email": "e-mail addresses",
+    "id": "employee numbers", "fragment": "number fragments", "address": "addresses",
+}  # fmt: skip
+
+
+def name_coverage_lines(data: dict[str, Any]) -> list[str]:
+    """Are names from every origin hidden as often, and what else gets tagged as a name."""
+    old, now = data["old_rail"], data["now"]
+
+    def share(counts: list[int]) -> str:
+        return f"{counts[0] / counts[1]:.1%} ({counts[0]}/{counts[1]})"
+
+    lines = [
+        "",
+        "### Names by Origin",
+        "",
+        (f"`scripts/name_coverage_eval.py` puts {data['names_per_group']} made-up full names per group into {data['sentences']} "
+        "sentences and JSON results, and counts how often no part of the name can still be read. The rules were written on "
+        "other names and other sentences than the ones counted here."),
+        "",
+        "| Names common in or among | Hidden by the old answer rail | Hidden in traces now |",
+        "| :--- | :---: | :---: |",
+    ]  # fmt: skip
+    lines += [f"| {group} | {share(old['hidden'][group])} | {share(now['hidden'][group])} |" for group in now["hidden"]]
+    rates = {group: a / n for group, (a, n) in now["hidden"].items()}
+    low, high = min(rates, key=rates.get), max(rates, key=rates.get)
+    words_old, words_now = (len(x["false_hits"]["ordinary words"]["changed"]) for x in (old, now))
+    firms_old, firms_now = (len(x["false_hits"]["companies and places"]["changed"]) for x in (old, now))
+    n_words, n_firms = (now["false_hits"][k]["texts"] for k in ("ordinary words", "companies and places"))
+    lines += [
+        "",
+        (f"A gap remains: {low} names are hidden in {rates[low]:.1%} of cases, against {rates[high]:.1%} for the best group. "
+        "Almost every miss has a first name or surname that is also a dictionary word."),
+        "",
+        (f"Tagged as a person by mistake: {words_now} of {n_words} capitalised phrases such as job titles (old rail: {words_old}), "
+        f"and {firms_now} of {n_firms} company or place names (old rail: {firms_old}). The lists are made up and small, so read "
+        "the counts as a comparison between groups, not as rates for real traces."),
+    ]
+    return lines
 
 
 def update_readme(
@@ -309,6 +431,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--offline", type=Path, default=Path("results/offline/report.json"))
     parser.add_argument("--pii-replay", type=Path, default=Path("results/pii_rail_replay.json"))
     parser.add_argument("--judge", type=Path, default=Path("results/judge_agreement.json"))
+    parser.add_argument("--trace-masking", type=Path, default=Path("results/trace_masking.json"))
+    parser.add_argument("--names", type=Path, default=Path("results/name_coverage.json"))
     return parser.parse_args(argv)
 
 
@@ -332,6 +456,8 @@ def main(argv: list[str] | None = None) -> int:
             offline=load_optional(args.offline),
             pii_replay=load_optional(args.pii_replay),
             judge=load_optional(args.judge),
+            trace_masking=load_optional(args.trace_masking),
+            names=load_optional(args.names),
         )
         update_readme(args.readme, report_md)
         logger.info(f"Successfully updated {args.readme} with latest results from {args.baseline.parent}/")

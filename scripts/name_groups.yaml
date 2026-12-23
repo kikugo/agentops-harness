@@ -1,0 +1,71 @@
+# Made-up people, for scripts/name_coverage_eval.py. Common first names and surnames, combined by
+# the script. "tune" is for improving the masker, "final" only for measuring it: no first name or
+# surname is in both, and the sentences differ too. The groups say where the names are common, not where a person is from.
+groups:
+  French:
+    tune:
+      first: [Marie, Paul, Lucas, Emma, Hugo, Chloé, Arthur, Juliette, Gabriel, Charlotte, Mathieu, Caroline, Alexandre, Émilie, Sébastien, Pauline, Benoît, Valérie, Romain, Audrey]
+      last: [Lefebvre, Simon, Michel, Vidal, Bertrand, Morel, Faure, Gauthier, Robin, Masson, Lemaire, Meunier, Dumont, Brunet, Giraud, Boyer, Henry, Picard, Roche, Noël]
+    final:
+      first: [Louis, Alice, Jules, Léa, Raphaël, Margaux, Bastien, Stéphanie, Christophe, Nathalie, Philippe, Sandrine, Frédéric, Virginie, Jérôme, Delphine, Cédric, Mélanie, Fabien, Laetitia, Grégory, Béatrice, Denis, Monique, Gérard, Brigitte, Yves, Solène, Adrien, Justine]
+      last: [Dupuis, Carpentier, Legrand, Guérin, Muller, Boucher, Fleury, Royer, Klein, Jacquet, Leclerc, Charpentier, Benoit, Lecomte, Aubert, Deschamps, Hubert, Collet, Perrot, Gaillard, Bourgeois, Prévost, Lacroix, Humbert, Maillard, Besson, Rolland, Pons, Tessier, Baudry]
+  North African:
+    tune:
+      first: [Ahmed, Naïma, Kamel, Souad, Farid, Zineb, Abdelkader, Latifa, Mourad, Houda, Tarek, Sihem, Nabil, Warda, Hakim, Ghania, Réda, Malika, Djamel, Siham]
+      last: [Bouzid, El Idrissi, Hamidi, Chaoui, Brahimi, Lahlou, Ferhat, Zerouali, Ben Youssef, Mokrani, Slimani, Bennani, Guermah, Kaddour, Toumi, Berrada, Djebbar, Sahraoui, Mebarki, Othmani]
+    final:
+      first: [Ali, Hafida, Samir, Karima, Nordine, Loubna, Ismaïl, Assia, Fouad, Meryem, Zakaria, Rania, Abdellah, Soraya, Jamel, Ikram, Anis, Dounia, Riad, Nawel, Hamza, Chaïma, Lotfi, Wafa, Adel, Imane, Toufik, Sabrina, Mounir, Kenza]
+      last: [Boudiaf, El Fassi, Messaoudi, Cherkaoui, Benchekroun, Hadjadj, Ayadi, Jaziri, Ait Ahmed, Benmoussa, Dridi, Chebbi, Naciri, Ouazzani, Yahiaoui, Bensalah, Ghazi, Kacimi, Lamrani, Maalouf, Rezgui, Sebti, Tounsi, Zidane, Bekkouche, Daoudi, Filali, Hammami, Jebali, Kettani]
+  West and Central African:
+    tune:
+      first: [Amadou, Fanta, Boubacar, Salimata, Issa, Djénéba, Souleymane, Nafissatou, Drissa, Hawa, Kwame, Ama, Chidi, Ngozi, Koffi, Adjoua, Blaise, Grâce, Serge, Prisca]
+      last: [Sylla, Kouyaté, Bamba, Ouattara, Sawadogo, Kaboré, Mensah, Okafor, Mbaye, Thiam, Kouassi, Ouédraogo, Tchoumi, Mballa, Ngassa, Zongo, Fofana, Bah, Koné, N'Dour]
+    final:
+      first: [Samba, Coumba, Alioune, Astou, Mory, Binta, Yacouba, Safiatou, Idrissa, Maïmouna, Kofi, Abena, Emeka, Chioma, Yao, Affoué, Célestin, Clarisse, Rodrigue, Edwige, Babacar, Sokhna, Daouda, Ramatoulaye, Lassana, Néné, Tidiane, Bintou, Habib, Khady]
+      last: [Diakité, Kanté, Sidibé, Niang, Tall, Wade, Compaoré, Tapsoba, Asante, Owusu, Adeyemi, Eze, Konan, Kouadio, Essomba, Nguema, Mabiala, Ilunga, Doucouré, Baldé, Sané, Faye, Gassama, Diarra, Soumaré, Ndoye, Bathily, Mendy, Kaba, N'Guessan]
+  South and East Asian:
+    tune:
+      first: [Vikram, Lakshmi, Sanjay, Meera, Rohan, Divya, Ganesh, Nisha, Tuan, Linh, Quang, Thuy, Hao, Fang, Jun, Xin, Min-jun, Ji-woo, Haruto, Yuki]
+      last: [Gupta, Krishnan, Singh, Das, Joshi, Pillai, Rao, Chowdhury, Dang, Bui, Hoang, Ngo, Zhao, Wu, Sun, Zhu, Kim, Park, Tanaka, Sato]
+    final:
+      first: [Amit, Sunita, Harish, Pooja, Manoj, Swati, Naveen, Geeta, Imran, Rukhsana, Khanh, Trang, Hung, Ngoc, Phuong, Long, Jing, Qiang, Ying, Bo, Xue, Tao, Seo-yeon, Dong-hyun, Kenji, Sakura, Takumi, Aiko, Dilip, Shreya]
+      last: [Mehta, Banerjee, Desai, Subramanian, Agarwal, Verma, Mukherjee, Bhatt, Khan, Hossain, Do, Duong, Truong, Ly, Phan, Vu, Guo, He, Lu, Ma, Xu, Gao, Lee, Choi, Yamamoto, Suzuki, Kobayashi, Nakamura, Perera, Shah]
+  Southern and Eastern European, Turkish:
+    tune:
+      first: [João, Conceição, Miguel, Carmen, Giuseppe, Paola, Andrei, Ioana, Piotr, Agnieszka, Dragan, Milica, Mehmet, Ayşe, Emre, Elif, Dimitri, Olena, Zoltán, Katarzyna]
+      last: [Pereira, Ferreira, Fernández, Romero, Esposito, Ricci, Popescu, Ionescu, Kowalski, Wiśniewska, Jovanović, Petrović, Yılmaz, Demir, Kaya, Çelik, Ivanov, Kovalenko, Nagy, Novák]
+    final:
+      first: [Tiago, Fátima, Rui, Luísa, Javier, Lucía, Marco, Chiara, Vasile, Elena, Tomasz, Małgorzata, Zoran, Jelena, Mustafa, Zeynep, Burak, Şule, Sergei, Oksana, István, Kateřina, Nikos, Eleni, Besnik, Arta, Paweł, Ewa, Cătălin, Mihaela]
+      last: [Oliveira, Rodrigues, Gonçalves, Teixeira, Morales, Navarro, Conti, Ferrari, Dumitrescu, Stan, Nowak, Zielińska, Marković, Ilić, Şahin, Yıldız, Öztürk, Aydın, Petrov, Shevchenko, Horváth, Svoboda, Papadopoulos, Nikolaidis, Krasniqi, Hoxha, Wójcik, Lewandowska, Ciobanu, Munteanu]
+
+# {name} is the full name, {first} and {last} its parts. Lines starting with { are JSON tool results.
+sentences:
+  tune:
+    - '{"nom": "{name}", "id": "C-101"}'
+    - '{"salarie": {"prenom": "{first}", "nom": "{last}"}}'
+    - "Bonjour, je suis {name} et je voudrais mon solde."
+    - "Le dossier de {name} a été ouvert hier."
+    - "{name} a signé son contrat lundi."
+    - "J'ai transmis la demande de {name} au service paie."
+    - "Contactez {name} avant vendredi."
+    - "Merci, {name}"
+  final:
+    - '{"name": "{name}", "matricule": "4821"}'
+    - '{"first_name": "{first}", "last_name": "{last}"}'
+    - '{"titulaire": "{name}", "statut": "actif"}'
+    - "{name} est en arrêt depuis lundi."
+    - "Nous avons reçu l'attestation de {name} hier."
+    - "Il faut prévenir {name} avant midi."
+    - "Ma collègue {name} part en retraite."
+    - "L'entretien avec {name} aura lieu à 14 h."
+    - "Paiement refusé pour {name} : RIB manquant."
+    - "Cordialement,\n{name}"
+
+# Capitalised text that is nobody's name.
+not_people:
+  ordinary words:
+    tune: ["je suis Directeur commercial", "je suis Directeur Commercial", "le dossier de Licenciement", "Bonjour, je suis Cadre Supérieur chez vous.", "Contactez le Service Paie.", "Le Conseil de Prud'hommes de Paris", "Contrat à Durée Indéterminée", "Merci, Bonne Journée", "Le Comité Social et Économique", "Demande de Congés Payés", "Rupture Conventionnelle Individuelle", "Je suis Responsable Ressources Humaines", "Indemnité de Licenciement", "Le Code du Travail Français", "Prime Exceptionnelle de Fin d'Année", "c'est Lundi Prochain", "Contactez Votre Employeur", "dossier de Demande d'Emploi", "Article L1234-1 Alinéa Deux", "La Cour de Cassation"]
+    final: ["je suis Agent de Maîtrise", "Il faut prévenir l'Inspection du Travail.", "Je suis Assistante Commerciale à mi-temps", "Paiement refusé pour Motif Personnel", "Période d'Essai Renouvelée", "Le Bulletin de Paie Simplifié", "Entretien avec la Direction Générale", "Convention Collective Nationale", "Cordialement, Le Service Juridique", "Certificat de Travail et Solde de Tout Compte", "Arrêt Maladie Prolongé", "je suis Chef de Projet Informatique", "Accident du Travail Mortel", "Ma collègue Déléguée Syndicale", "Le Règlement Intérieur Applicable", "Attestation Employeur Obligatoire", "Heures Supplémentaires Non Payées", "Le Médecin du Travail Référent", "Temps Partiel Thérapeutique", "Mise à Pied Conservatoire", "Le Premier Ministre", "Clause de Non-Concurrence Abusive", "Astreinte de Nuit Obligatoire", "Le Droit à la Déconnexion", "Avertissement Écrit Contesté", "Je suis Ouvrier Qualifié", "Preuve par Tout Moyen", "L'Assurance Chômage", "Les Titres Restaurant Dématérialisés", "Votre Question Juridique"]
+  companies and places:
+    tune: ["Je travaille chez Uber Eats.", "Air France a répondu.", "La société Capgemini Engineering", "Contactez Pôle Emploi Bretagne", "France Travail Occitanie", "Je vis à Clermont-Ferrand.", "Malakoff Humanis gère la mutuelle.", "Le groupe La Poste", "Je suis en Seine-Saint-Denis", "BNP Paribas a versé la prime."]
+    final: ["Je travaille chez Leroy Merlin.", "Crédit Agricole Centre Loire", "Le magasin Decathlon Villeneuve", "J'habite à Saint-Étienne.", "La société Sopra Steria", "Orange Business a signé.", "Entretien avec Ernst Young", "France Travail Bourgogne", "Je suis muté à Aix-en-Provence", "Le restaurant Buffalo Grill", "Cour d'appel de Fort-de-France", "Mutuelle Harmonie", "Société Générale Strasbourg", "Le groupe Pierre Fabre", "Je suis allé au Pays Basque"]
