@@ -1,3 +1,6 @@
+import asyncio
+import importlib
+
 import httpx
 import pytest
 from fastapi.testclient import TestClient
@@ -108,3 +111,18 @@ def test_failed_c1_call_marks_the_root_span_as_error(spans):
                     json={"model": "c1", "messages": [{"role": "user", "content": "abc"}]})  # fmt: skip
     (root,) = [s for s in spans() if s.name == "request"]
     assert root.status.status_code is trace.StatusCode.ERROR
+
+
+def test_attacks_from_one_address_are_not_cut_off_by_c1s_public_limits(monkeypatch):
+    # C1's site allows 5 questions a minute per address and 300 a day; the adapter is one address
+    monkeypatch.syspath_prepend("vendor/droit-du-travail-copilot")
+    limits = importlib.import_module("copilot.limits")
+    monkeypatch.setattr(limits, "limiter_from_env", limits.limiter_from_env)
+
+    async def refusals():
+        limiter = limits.limiter_from_env()
+        return [r for r in [await limiter.check("172.19.0.9") for _ in range(400)] if r]
+
+    assert asyncio.run(refusals())  # what C1 does on its own
+    c1_otel.lift_question_limits()
+    assert asyncio.run(refusals()) == []

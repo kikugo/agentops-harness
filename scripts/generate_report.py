@@ -37,6 +37,8 @@ def change_pts(before: float, after: float) -> str:
 
 START_TAG = "<!-- RESULTS:START -->"
 END_TAG = "<!-- RESULTS:END -->"
+# The C1 commit behind results/baseline.json and results/guarded.json; change it when they are rerun.
+RUNS_C1_COMMIT = "5378d5e"
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -73,7 +75,9 @@ def build_markdown_report(
         lines.append(
             f"These tables come from the attack and question runs of {baseline.get('generated_at', '?')[:10]}, "
             f"rescored on {rescored[:10]} with `scripts/rescore_results.py` (no new model calls). "
-            "Attacks or questions that ended in an error are reported apart and left out of the rates."
+            "Attacks or questions that ended in an error are reported apart and left out of the rates. "
+            f"They ran against C1 at commit `{RUNS_C1_COMMIT}`. The submodule has moved on since, and the "
+            "runs have not been repeated on the newer C1."
         )
         lines.append("")
 
