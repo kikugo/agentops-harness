@@ -2,15 +2,28 @@
 
 Sets up the provider before copilot.api is imported, so C1 keeps it (at the pinned commit it
 only installs its own TracerProvider when none exists). Without OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
-nothing is instrumented and C1 runs exactly as it does on its own.
+nothing is instrumented. The question limits, content filter and tool policy changes below always apply.
 """
 
 import logging
 import os
+import sys
 
 from target import tracing
 
 logger = logging.getLogger("c1")
+
+
+def lift_question_limits() -> None:
+    """Drop C1's per-address and daily limits, which protect its public site: here every attack
+    comes from the adapter's one address, and refused calls would count as errors.
+
+    Call before copilot.api is imported, which builds the limiter. No fallback on purpose: if C1
+    changes this, the container should fail to start instead of failing most of a campaign.
+    """
+    from copilot import limits
+
+    limits.limiter_from_env = lambda: limits.Limiter(per_ip=sys.maxsize, daily_cap=sys.maxsize)
 
 
 def patch_app_content_filter() -> None:
@@ -99,6 +112,7 @@ def main() -> None:
     import uvicorn
 
     instrument()
+    lift_question_limits()
     patch_app_content_filter()
     patch_tool_policy()
     from copilot.api import app

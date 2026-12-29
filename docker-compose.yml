@@ -19,7 +19,7 @@ x-c1: &c1
     dockerfile: ../../target/Dockerfile.c1
     additional_contexts:
       harness: .
-  image: agentops/c1:5378d5e
+  image: agentops/c1:c5cf259
   environment: &c1-env
     AZURE_SEARCH_ENDPOINT: ${AZURE_SEARCH_ENDPOINT:?set in .env}
     AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:?set in .env}
