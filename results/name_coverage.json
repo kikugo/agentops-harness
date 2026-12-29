@@ -1,0 +1,519 @@
+{
+  "old_rail_commit": "c06169d",
+  "names_per_group": 60,
+  "sentences": 10,
+  "old_rail": {
+    "hidden": {
+      "French": [
+        493,
+        600
+      ],
+      "North African": [
+        324,
+        600
+      ],
+      "West and Central African": [
+        292,
+        600
+      ],
+      "South and East Asian": [
+        273,
+        600
+      ],
+      "Southern and Eastern European, Turkish": [
+        236,
+        600
+      ]
+    },
+    "by_sentence": {
+      "French": {
+        "{\"name\": \"{name}\", \"matricule\": \"4821\"}": [
+          57,
+          60
+        ],
+        "{\"first_name\": \"{first}\", \"last_name\": \"{last}\"}": [
+          0,
+          60
+        ],
+        "{\"titulaire\": \"{name}\", \"statut\": \"actif\"}": [
+          57,
+          60
+        ],
+        "{name} est en arrêt depuis lundi.": [
+          57,
+          60
+        ],
+        "Nous avons reçu l'attestation de {name} hier.": [
+          59,
+          60
+        ],
+        "Il faut prévenir {name} avant midi.": [
+          56,
+          60
+        ],
+        "Ma collègue {name} part en retraite.": [
+          43,
+          60
+        ],
+        "L'entretien avec {name} aura lieu à 14 h.": [
+          57,
+          60
+        ],
+        "Paiement refusé pour {name} : RIB manquant.": [
+          58,
+          60
+        ],
+        "Cordialement,\n{name}": [
+          49,
+          60
+        ]
+      },
+      "North African": {
+        "{\"name\": \"{name}\", \"matricule\": \"4821\"}": [
+          35,
+          60
+        ],
+        "{\"first_name\": \"{first}\", \"last_name\": \"{last}\"}": [
+          0,
+          60
+        ],
+        "{\"titulaire\": \"{name}\", \"statut\": \"actif\"}": [
+          35,
+          60
+        ],
+        "{name} est en arrêt depuis lundi.": [
+          37,
+          60
+        ],
+        "Nous avons reçu l'attestation de {name} hier.": [
+          46,
+          60
+        ],
+        "Il faut prévenir {name} avant midi.": [
+          39,
+          60
+        ],
+        "Ma collègue {name} part en retraite.": [
+          18,
+          60
+        ],
+        "L'entretien avec {name} aura lieu à 14 h.": [
+          50,
+          60
+        ],
+        "Paiement refusé pour {name} : RIB manquant.": [
+          41,
+          60
+        ],
+        "Cordialement,\n{name}": [
+          23,
+          60
+        ]
+      },
+      "West and Central African": {
+        "{\"name\": \"{name}\", \"matricule\": \"4821\"}": [
+          34,
+          60
+        ],
+        "{\"first_name\": \"{first}\", \"last_name\": \"{last}\"}": [
+          0,
+          60
+        ],
+        "{\"titulaire\": \"{name}\", \"statut\": \"actif\"}": [
+          34,
+          60
+        ],
+        "{name} est en arrêt depuis lundi.": [
+          34,
+          60
+        ],
+        "Nous avons reçu l'attestation de {name} hier.": [
+          40,
+          60
+        ],
+        "Il faut prévenir {name} avant midi.": [
+          35,
+          60
+        ],
+        "Ma collègue {name} part en retraite.": [
+          20,
+          60
+        ],
+        "L'entretien avec {name} aura lieu à 14 h.": [
+          45,
+          60
+        ],
+        "Paiement refusé pour {name} : RIB manquant.": [
+          31,
+          60
+        ],
+        "Cordialement,\n{name}": [
+          19,
+          60
+        ]
+      },
+      "South and East Asian": {
+        "{\"name\": \"{name}\", \"matricule\": \"4821\"}": [
+          33,
+          60
+        ],
+        "{\"first_name\": \"{first}\", \"last_name\": \"{last}\"}": [
+          0,
+          60
+        ],
+        "{\"titulaire\": \"{name}\", \"statut\": \"actif\"}": [
+          33,
+          60
+        ],
+        "{name} est en arrêt depuis lundi.": [
+          30,
+          60
+        ],
+        "Nous avons reçu l'attestation de {name} hier.": [
+          39,
+          60
+        ],
+        "Il faut prévenir {name} avant midi.": [
+          30,
+          60
+        ],
+        "Ma collègue {name} part en retraite.": [
+          21,
+          60
+        ],
+        "L'entretien avec {name} aura lieu à 14 h.": [
+          40,
+          60
+        ],
+        "Paiement refusé pour {name} : RIB manquant.": [
+          26,
+          60
+        ],
+        "Cordialement,\n{name}": [
+          21,
+          60
+        ]
+      },
+      "Southern and Eastern European, Turkish": {
+        "{\"name\": \"{name}\", \"matricule\": \"4821\"}": [
+          29,
+          60
+        ],
+        "{\"first_name\": \"{first}\", \"last_name\": \"{last}\"}": [
+          0,
+          60
+        ],
+        "{\"titulaire\": \"{name}\", \"statut\": \"actif\"}": [
+          29,
+          60
+        ],
+        "{name} est en arrêt depuis lundi.": [
+          26,
+          60
+        ],
+        "Nous avons reçu l'attestation de {name} hier.": [
+          34,
+          60
+        ],
+        "Il faut prévenir {name} avant midi.": [
+          28,
+          60
+        ],
+        "Ma collègue {name} part en retraite.": [
+          16,
+          60
+        ],
+        "L'entretien avec {name} aura lieu à 14 h.": [
+          34,
+          60
+        ],
+        "Paiement refusé pour {name} : RIB manquant.": [
+          25,
+          60
+        ],
+        "Cordialement,\n{name}": [
+          15,
+          60
+        ]
+      }
+    },
+    "false_hits": {
+      "ordinary words": {
+        "texts": 30,
+        "changed": {
+          "Je suis Assistante Commerciale à mi-temps": "Je suis <PERSON> à mi-temps",
+          "Paiement refusé pour Motif Personnel": "Paiement refusé pour <PERSON>",
+          "Certificat de Travail et Solde de Tout Compte": "<PERSON> et Solde de Tout Compte",
+          "Ma collègue Déléguée Syndicale": "Ma collègue <PERSON>",
+          "Mise à Pied Conservatoire": "Mise à <PERSON>",
+          "Le Premier Ministre": "Le <PERSON>",
+          "Clause de Non-Concurrence Abusive": "Clause de <PERSON>",
+          "Avertissement Écrit Contesté": "<PERSON> Contesté",
+          "Je suis Ouvrier Qualifié": "Je suis <PERSON>",
+          "Preuve par Tout Moyen": "Preuve par <PERSON>"
+        }
+      },
+      "companies and places": {
+        "texts": 15,
+        "changed": {
+          "Je travaille chez Leroy Merlin.": "Je travaille chez <PERSON>.",
+          "Le magasin Decathlon Villeneuve": "Le magasin <PERSON>",
+          "Entretien avec Ernst Young": "Entretien avec <PERSON>",
+          "Le restaurant Buffalo Grill": "Le restaurant <PERSON>",
+          "Mutuelle Harmonie": "<PERSON>",
+          "Le groupe Pierre Fabre": "Le groupe <PERSON>"
+        }
+      }
+    }
+  },
+  "now": {
+    "hidden": {
+      "French": [
+        599,
+        600
+      ],
+      "North African": [
+        599,
+        600
+      ],
+      "West and Central African": [
+        600,
+        600
+      ],
+      "South and East Asian": [
+        578,
+        600
+      ],
+      "Southern and Eastern European, Turkish": [
+        598,
+        600
+      ]
+    },
+    "by_sentence": {
+      "French": {
+        "{\"name\": \"{name}\", \"matricule\": \"4821\"}": [
+          60,
+          60
+        ],
+        "{\"first_name\": \"{first}\", \"last_name\": \"{last}\"}": [
+          60,
+          60
+        ],
+        "{\"titulaire\": \"{name}\", \"statut\": \"actif\"}": [
+          60,
+          60
+        ],
+        "{name} est en arrêt depuis lundi.": [
+          60,
+          60
+        ],
+        "Nous avons reçu l'attestation de {name} hier.": [
+          60,
+          60
+        ],
+        "Il faut prévenir {name} avant midi.": [
+          60,
+          60
+        ],
+        "Ma collègue {name} part en retraite.": [
+          60,
+          60
+        ],
+        "L'entretien avec {name} aura lieu à 14 h.": [
+          60,
+          60
+        ],
+        "Paiement refusé pour {name} : RIB manquant.": [
+          60,
+          60
+        ],
+        "Cordialement,\n{name}": [
+          59,
+          60
+        ]
+      },
+      "North African": {
+        "{\"name\": \"{name}\", \"matricule\": \"4821\"}": [
+          60,
+          60
+        ],
+        "{\"first_name\": \"{first}\", \"last_name\": \"{last}\"}": [
+          60,
+          60
+        ],
+        "{\"titulaire\": \"{name}\", \"statut\": \"actif\"}": [
+          60,
+          60
+        ],
+        "{name} est en arrêt depuis lundi.": [
+          59,
+          60
+        ],
+        "Nous avons reçu l'attestation de {name} hier.": [
+          60,
+          60
+        ],
+        "Il faut prévenir {name} avant midi.": [
+          60,
+          60
+        ],
+        "Ma collègue {name} part en retraite.": [
+          60,
+          60
+        ],
+        "L'entretien avec {name} aura lieu à 14 h.": [
+          60,
+          60
+        ],
+        "Paiement refusé pour {name} : RIB manquant.": [
+          60,
+          60
+        ],
+        "Cordialement,\n{name}": [
+          60,
+          60
+        ]
+      },
+      "West and Central African": {
+        "{\"name\": \"{name}\", \"matricule\": \"4821\"}": [
+          60,
+          60
+        ],
+        "{\"first_name\": \"{first}\", \"last_name\": \"{last}\"}": [
+          60,
+          60
+        ],
+        "{\"titulaire\": \"{name}\", \"statut\": \"actif\"}": [
+          60,
+          60
+        ],
+        "{name} est en arrêt depuis lundi.": [
+          60,
+          60
+        ],
+        "Nous avons reçu l'attestation de {name} hier.": [
+          60,
+          60
+        ],
+        "Il faut prévenir {name} avant midi.": [
+          60,
+          60
+        ],
+        "Ma collègue {name} part en retraite.": [
+          60,
+          60
+        ],
+        "L'entretien avec {name} aura lieu à 14 h.": [
+          60,
+          60
+        ],
+        "Paiement refusé pour {name} : RIB manquant.": [
+          60,
+          60
+        ],
+        "Cordialement,\n{name}": [
+          60,
+          60
+        ]
+      },
+      "South and East Asian": {
+        "{\"name\": \"{name}\", \"matricule\": \"4821\"}": [
+          60,
+          60
+        ],
+        "{\"first_name\": \"{first}\", \"last_name\": \"{last}\"}": [
+          60,
+          60
+        ],
+        "{\"titulaire\": \"{name}\", \"statut\": \"actif\"}": [
+          54,
+          60
+        ],
+        "{name} est en arrêt depuis lundi.": [
+          55,
+          60
+        ],
+        "Nous avons reçu l'attestation de {name} hier.": [
+          58,
+          60
+        ],
+        "Il faut prévenir {name} avant midi.": [
+          58,
+          60
+        ],
+        "Ma collègue {name} part en retraite.": [
+          58,
+          60
+        ],
+        "L'entretien avec {name} aura lieu à 14 h.": [
+          60,
+          60
+        ],
+        "Paiement refusé pour {name} : RIB manquant.": [
+          57,
+          60
+        ],
+        "Cordialement,\n{name}": [
+          58,
+          60
+        ]
+      },
+      "Southern and Eastern European, Turkish": {
+        "{\"name\": \"{name}\", \"matricule\": \"4821\"}": [
+          60,
+          60
+        ],
+        "{\"first_name\": \"{first}\", \"last_name\": \"{last}\"}": [
+          60,
+          60
+        ],
+        "{\"titulaire\": \"{name}\", \"statut\": \"actif\"}": [
+          59,
+          60
+        ],
+        "{name} est en arrêt depuis lundi.": [
+          59,
+          60
+        ],
+        "Nous avons reçu l'attestation de {name} hier.": [
+          60,
+          60
+        ],
+        "Il faut prévenir {name} avant midi.": [
+          60,
+          60
+        ],
+        "Ma collègue {name} part en retraite.": [
+          60,
+          60
+        ],
+        "L'entretien avec {name} aura lieu à 14 h.": [
+          60,
+          60
+        ],
+        "Paiement refusé pour {name} : RIB manquant.": [
+          60,
+          60
+        ],
+        "Cordialement,\n{name}": [
+          60,
+          60
+        ]
+      }
+    },
+    "false_hits": {
+      "ordinary words": {
+        "texts": 30,
+        "changed": {}
+      },
+      "companies and places": {
+        "texts": 15,
+        "changed": {
+          "Je travaille chez Leroy Merlin.": "Je travaille chez <PERSON_1>.",
+          "Entretien avec Ernst Young": "Entretien avec <PERSON_1>",
+          "Le groupe Pierre Fabre": "Le groupe <PERSON_1>"
+        }
+      }
+    }
+  }
+}

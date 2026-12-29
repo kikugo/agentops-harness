@@ -7,11 +7,11 @@ include:
     project_directory: .
 
 x-otel: &otel
-  # Traces go to the local Langfuse; unset the endpoint and nothing is exported.
+  # Only the adapter writes to the local Langfuse, after hiding personal data
+  # (target/trace_masking.py); unset the endpoint and nothing is exported.
   OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT-http://langfuse-web:3000/api/public/otel/v1/traces}
   OTEL_EXPORTER_OTLP_TRACES_PROTOCOL: http/protobuf
   OTEL_EXPORTER_OTLP_TRACES_HEADERS: ${OTEL_EXPORTER_OTLP_TRACES_HEADERS:-}
-  OTEL_PYTHON_FASTAPI_EXCLUDED_URLS: health  # healthchecks every 10 s aren't traces
 
 x-c1: &c1
   build:
@@ -30,9 +30,12 @@ x-c1: &c1
     AZURE_CLIENT_ID: ${AZURE_CLIENT_ID:?set in .env}
     AZURE_TENANT_ID: ${AZURE_TENANT_ID:?set in .env}
     AZURE_CLIENT_SECRET: ${AZURE_CLIENT_SECRET:?set in .env}
-    <<: *otel
+    # C1 sends its spans to the adapter, never to Langfuse: they hold raw prompts and tool arguments.
+    OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://adapter:8080/v1/traces
+    OTEL_EXPORTER_OTLP_TRACES_PROTOCOL: http/protobuf
+    OTEL_EXPORTER_OTLP_TRACES_HEADERS: Authorization=Bearer%20${ADAPTER_API_KEY:?set in .env}
+    OTEL_PYTHON_FASTAPI_EXCLUDED_URLS: health  # healthchecks every 10 s aren't traces
     OTEL_SERVICE_NAME: c1
-    # prompts, answers and tool arguments in spans; they only go to the local Langfuse
     ENABLE_SENSITIVE_DATA: "true"
   volumes:
     - ${C1_DATA_DIR:-../droit-du-travail-copilot/data}/articles.jsonl:/app/data/articles.jsonl:ro

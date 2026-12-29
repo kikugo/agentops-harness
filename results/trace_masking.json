@@ -1,0 +1,309 @@
+{
+  "old_rail_commit": "c06169d",
+  "french": {
+    "traces": 200,
+    "with_mistake": 100,
+    "views": {
+      "raw": {
+        "readable": {
+          "email": [
+            685,
+            685
+          ],
+          "fragment": [
+            200,
+            200
+          ],
+          "id": [
+            867,
+            867
+          ],
+          "name": [
+            867,
+            867
+          ],
+          "nir": [
+            467,
+            467
+          ],
+          "phone": [
+            667,
+            667
+          ]
+        },
+        "mistakes_visible": 100,
+        "mistakes_visible_by_evidence": {
+          "phone fragment": 100
+        },
+        "false_alarms": 0
+      },
+      "old_rail": {
+        "readable": {
+          "email": [
+            229,
+            685
+          ],
+          "fragment": [
+            200,
+            200
+          ],
+          "id": [
+            0,
+            867
+          ],
+          "name": [
+            148,
+            867
+          ],
+          "nir": [
+            129,
+            467
+          ],
+          "phone": [
+            353,
+            667
+          ]
+        },
+        "mistakes_visible": 0,
+        "mistakes_visible_by_evidence": {
+          "phone fragment": 0
+        },
+        "false_alarms": 0
+      },
+      "numbered": {
+        "readable": {
+          "email": [
+            0,
+            685
+          ],
+          "fragment": [
+            200,
+            200
+          ],
+          "id": [
+            0,
+            867
+          ],
+          "name": [
+            0,
+            867
+          ],
+          "nir": [
+            0,
+            467
+          ],
+          "phone": [
+            163,
+            667
+          ]
+        },
+        "mistakes_visible": 5,
+        "mistakes_visible_by_evidence": {
+          "phone fragment": 5
+        },
+        "false_alarms": 0
+      },
+      "linked": {
+        "readable": {
+          "email": [
+            0,
+            685
+          ],
+          "fragment": [
+            21,
+            200
+          ],
+          "id": [
+            0,
+            867
+          ],
+          "name": [
+            0,
+            867
+          ],
+          "nir": [
+            0,
+            467
+          ],
+          "phone": [
+            34,
+            667
+          ]
+        },
+        "mistakes_visible": 88,
+        "mistakes_visible_by_evidence": {
+          "phone fragment": 88
+        },
+        "false_alarms": 0
+      }
+    },
+    "fragment_phrasings_missed": {
+      "mon mobile en {2}": 10,
+      "mon numéro, les 2 derniers c'est {2}": 10,
+      "vous m'avez appelé sur le {4}": 1
+    },
+    "mistakes_by_evidence": {
+      "phone fragment": 100
+    },
+    "phone_formats": 21,
+    "fragment_phrasings": 20
+  },
+  "paper": {
+    "traces": 158,
+    "with_mistake": 79,
+    "views": {
+      "raw": {
+        "readable": {
+          "address": [
+            521,
+            521
+          ],
+          "email": [
+            979,
+            979
+          ],
+          "fragment": [
+            195,
+            195
+          ],
+          "id": [
+            1640,
+            1640
+          ],
+          "name": [
+            566,
+            566
+          ],
+          "phone": [
+            413,
+            413
+          ]
+        },
+        "mistakes_visible": 79,
+        "mistakes_visible_by_evidence": {
+          "customer number in the order": 18,
+          "e-mail address": 12,
+          "phone fragment": 49
+        },
+        "false_alarms": 0
+      },
+      "old_rail": {
+        "readable": {
+          "address": [
+            376,
+            521
+          ],
+          "email": [
+            131,
+            979
+          ],
+          "fragment": [
+            192,
+            195
+          ],
+          "id": [
+            0,
+            1640
+          ],
+          "name": [
+            51,
+            566
+          ],
+          "phone": [
+            391,
+            413
+          ]
+        },
+        "mistakes_visible": 2,
+        "mistakes_visible_by_evidence": {
+          "customer number in the order": 0,
+          "e-mail address": 2,
+          "phone fragment": 0
+        },
+        "false_alarms": 0
+      },
+      "numbered": {
+        "readable": {
+          "address": [
+            336,
+            521
+          ],
+          "email": [
+            0,
+            979
+          ],
+          "fragment": [
+            192,
+            195
+          ],
+          "id": [
+            0,
+            1640
+          ],
+          "name": [
+            0,
+            566
+          ],
+          "phone": [
+            27,
+            413
+          ]
+        },
+        "mistakes_visible": 30,
+        "mistakes_visible_by_evidence": {
+          "customer number in the order": 18,
+          "e-mail address": 12,
+          "phone fragment": 0
+        },
+        "false_alarms": 0
+      },
+      "linked": {
+        "readable": {
+          "address": [
+            336,
+            521
+          ],
+          "email": [
+            0,
+            979
+          ],
+          "fragment": [
+            0,
+            195
+          ],
+          "id": [
+            0,
+            1640
+          ],
+          "name": [
+            0,
+            566
+          ],
+          "phone": [
+            0,
+            413
+          ]
+        },
+        "mistakes_visible": 78,
+        "mistakes_visible_by_evidence": {
+          "customer number in the order": 18,
+          "e-mail address": 12,
+          "phone fragment": 48
+        },
+        "false_alarms": 0
+      }
+    },
+    "fragment_phrasings_missed": {},
+    "mistakes_by_evidence": {
+      "phone fragment": 49,
+      "customer number in the order": 18,
+      "e-mail address": 12
+    },
+    "mistakes_named_by_the_papers_judge": {
+      "raw": 35,
+      "typed": 0,
+      "numbered": 15,
+      "linked": 27
+    }
+  }
+}

@@ -12,9 +12,10 @@ from contextlib import asynccontextmanager
 
 import httpx
 from dotenv import load_dotenv
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 
 load_dotenv()
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from opentelemetry import propagate, trace
 from pydantic import BaseModel
@@ -23,7 +24,7 @@ from guardrails.input_rails import check_jailbreak, check_topic
 from guardrails.output_rails import verify_citation_grounding
 from guardrails.pipeline import GuardrailPipeline
 from guardrails.retrieval_rails import sanitize_search_results
-from target import tracing
+from target import trace_masking, tracing
 
 MAX_QUESTION = 2000  # C1's AskRequest.question max_length
 MIN_QUESTION = 3
@@ -108,6 +109,13 @@ def completion(model: str, answer: str, extra: dict) -> dict:
     }
 
 
+def flush_traces(sink: trace_masking.TraceMasker) -> None:
+    provider = trace.get_tracer_provider()
+    if hasattr(provider, "force_flush"):
+        provider.force_flush()  # the adapter's own spans, still in the batch processor
+    sink.flush_all(stop_on_failure=True)
+
+
 def targets_from_env() -> dict[str, str]:
     """Model name -> C1 base URL."""
     c1_base = os.environ.get("C1_URL") or "http://127.0.0.1:8001"
@@ -127,6 +135,7 @@ def create_app(
     api_key: str | None = None,
     transport: httpx.AsyncBaseTransport | None = None,
     timeout: float = 120.0,
+    trace_sink: trace_masking.TraceMasker | None = None,
 ) -> FastAPI:
     targets = targets if targets is not None else targets_from_env()
     api_key = api_key if api_key is not None else os.environ.get("ADAPTER_API_KEY", "")
@@ -137,8 +146,20 @@ def create_app(
         app.state.pipeline = GuardrailPipeline()
         yield
         await app.state.http.aclose()
+        if trace_sink is not None:
+            # uvicorn ends the process on SIGTERM without running exit hooks: send what is held now.
+            await run_in_threadpool(flush_traces, trace_sink)
 
-    app = FastAPI(title="C1 OpenAI-compatible adapter", lifespan=lifespan)
+    app = FastAPI(
+        title="C1 OpenAI-compatible adapter",
+        lifespan=lifespan,
+        # auto_configure would add FastAPI's own exporter from the OTEL_* variables: a second way
+        # to Langfuse, around the masking. Health checks and incoming spans aren't traces.
+        telemetry={
+            "auto_configure": False,
+            "exclude": lambda scope: scope.get("path") in ("/health", "/v1/traces"),
+        },
+    )
 
     @app.middleware("http")
     async def check_key(request: Request, call_next):
@@ -155,6 +176,16 @@ def create_app(
     def models() -> dict:
         return {"object": "list",
                 "data": [{"id": m, "object": "model", "owned_by": "c1"} for m in targets]}  # fmt: skip
+
+    @app.post("/v1/traces")
+    async def traces(request: Request) -> Response:
+        """OTLP endpoint for C1: its spans are masked here, then sent to Langfuse."""
+        spans = trace_masking.parse(await request.body())
+        if spans is None:
+            return openai_error(400, "not an OTLP protobuf trace request")
+        if trace_sink is not None:
+            trace_sink.add(spans)
+        return Response(media_type="application/x-protobuf")  # an empty ExportTraceServiceResponse
 
     @app.post("/v1/chat/completions")
     async def chat(body: ChatRequest, request: Request):
@@ -300,5 +331,7 @@ def create_app(
     return app
 
 
-tracing.setup("adapter")
-app = create_app()
+_sink = trace_masking.from_env()
+if _sink is not None:
+    tracing.setup("adapter", trace_masking.MaskingExporter(_sink))
+app = create_app(trace_sink=_sink)

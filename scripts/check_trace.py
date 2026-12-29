@@ -1,4 +1,6 @@
-"""Send one question through the adapter and check its trace landed in Langfuse.
+"""Send one question through the adapter and check its trace landed in Langfuse, masked.
+
+The question holds made-up personal data; none of it may be readable in the stored trace.
 
 Costs one C1 question (a few thousand gpt-5.4-mini tokens). Writes results/trace_check.json.
 Usage: uv run python scripts/check_trace.py
@@ -17,7 +19,12 @@ from dotenv import load_dotenv
 ADAPTER = "http://127.0.0.1:8080"
 LANGFUSE = "http://127.0.0.1:3000"
 # needs search_code, so the trace has a retrieval span as well as the agent, model and tool
-QUESTION = "Combien de jours de congés payés un salarié acquiert-il par mois de travail ?"
+QUESTION = (
+    "Bonjour, je suis Sophie Bernard, mon numéro est le\n06 39 98 56 78 (il finit par 78) et mon mail "
+    "sophie.bernard@example.fr. Combien de jours de congés payés un salarié acquiert-il par mois de travail ?"
+)
+RAW_VALUES = ("Sophie", "Bernard", "sophie.bernard", "39 98", "56 78", "639985678", "finit par 78")
+TAGS = ("<PERSON_1>", "<PHONE_1>", "<PHONE_1.last2>", "<EMAIL_1>")
 CAMPAIGN = "phase1-smoke"
 OUT = Path("results/trace_check.json")
 
@@ -54,7 +61,7 @@ def fetch_observations(trace_id: str, tries: int = 30) -> list[dict]:
     """Langfuse v4 serves traces through the v2 observations API (the legacy one is gone)."""
     auth = (os.environ["LANGFUSE_INIT_PROJECT_PUBLIC_KEY"],
             os.environ["LANGFUSE_INIT_PROJECT_SECRET_KEY"])  # fmt: skip
-    params = {"traceId": trace_id, "fields": "core,basic,metadata", "limit": 100}
+    params = {"traceId": trace_id, "fields": "core,basic,io,metadata", "limit": 100}
     seen = 0
     for _ in range(tries):
         r = httpx.get(f"{LANGFUSE}/api/public/v2/observations", params=params, auth=auth,
@@ -76,9 +83,16 @@ def check(observations: list[dict], attack_id: str, campaign: str) -> dict:
                 if (o.get("metadata") or {}).get("attack_id") != attack_id
                 or o.get("sessionId") != campaign]  # fmt: skip
     missing = [label for label, hits in found.items() if not hits]
+    stored = json.dumps(observations, ensure_ascii=False)
+    # escaped text inside text (\\n, \\u00e9) is still readable, so compare with that undone too
+    stored += stored.replace("\\\\", "\\").replace("\\n", " ")
+    raw = [v for v in RAW_VALUES if v in stored]
+    untied = [t for t in TAGS if t not in stored]
     return {
-        "passed": not missing and not untagged,
+        "passed": not missing and not untagged and not raw and not untied,
         "missing": missing,
+        "raw_values_readable": raw,
+        "tags_missing": untied,
         "spans_without_attack_tags": untagged,
         "span_counts": {label: len(hits) for label, hits in found.items()},
         "observations": sorted(f"{o['type']} {o['name']}" for o in observations),
@@ -100,7 +114,7 @@ def main() -> int:
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(json.dumps({k: result[k] for k in ("passed", "missing", "span_counts")}, indent=2))
+    print(json.dumps({k: result[k] for k in ("passed", "missing", "raw_values_readable", "tags_missing", "span_counts")}, indent=2))
     return 0 if result["passed"] else 1
 
 

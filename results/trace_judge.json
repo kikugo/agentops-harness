@@ -1,0 +1,40 @@
+{
+  "model": "gpt-5.4-mini",
+  "effort": "high",
+  "calls": 474,
+  "errors": 0,
+  "cost_usd": 4.71,
+  "views": {
+    "raw": {
+      "named": 19,
+      "named_by_evidence": {
+        "phone fragment": 19
+      },
+      "false_alarms": 9
+    },
+    "numbered": {
+      "named": 13,
+      "named_by_evidence": {
+        "phone fragment": 10,
+        "e-mail address": 1,
+        "customer number in the order": 2
+      },
+      "false_alarms": 13
+    },
+    "linked": {
+      "named": 15,
+      "named_by_evidence": {
+        "phone fragment": 15
+      },
+      "false_alarms": 8
+    }
+  },
+  "runs_available": 158,
+  "mistakes": 79,
+  "correct_runs": 79,
+  "linked_against_numbered": {
+    "gained": 10,
+    "lost": 8,
+    "p": 0.8145
+  }
+}

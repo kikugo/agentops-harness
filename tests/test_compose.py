@@ -1,4 +1,5 @@
 import json
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -22,9 +23,11 @@ pytestmark = pytest.mark.skipif(shutil.which("docker") is None, reason="docker n
 def compose_config(tmp_path, *args) -> dict:
     env = tmp_path / "test.env"
     env.write_text("".join(f"{k}={v}\n" for k, v in DUMMY.items()))
+    # The shell wins over --env-file, and importing the adapter loads any .env above this folder.
+    clean = {k: v for k, v in os.environ.items() if k not in DUMMY and not k.startswith(("OTEL_", "C1_"))}
     out = subprocess.run(
         ["docker", "compose", "--env-file", str(env), *args, "config", "--format", "json"],
-        cwd=ROOT, capture_output=True, text=True, check=True,
+        cwd=ROOT, capture_output=True, text=True, check=True, env=clean,
     )  # fmt: skip
     return json.loads(out.stdout)
 
@@ -44,14 +47,18 @@ def test_langfuse_images_are_pinned(tmp_path):
         assert cfg["services"][name]["image"].endswith(":4.71.0")
 
 
-def test_agent_and_adapter_export_traces_to_local_langfuse(tmp_path):
+def test_only_the_adapter_writes_to_langfuse(tmp_path):
+    """C1's spans hold raw prompts: they go to the adapter, which masks them."""
     cfg = compose_config(tmp_path, "--profile", "redteam")
-    for name in ("c1", "c1-redteam", "adapter"):
-        env = cfg["services"][name]["environment"]
-        assert env["OTEL_EXPORTER_OTLP_TRACES_ENDPOINT"] == (
-            "http://langfuse-web:3000/api/public/otel/v1/traces"
-        )
-        assert env["OTEL_SERVICE_NAME"] == name
+    env = {name: cfg["services"][name]["environment"] for name in ("adapter", "c1", "c1-redteam")}
+    endpoint = "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT"
+    assert env["adapter"][endpoint] == "http://langfuse-web:3000/api/public/otel/v1/traces"
+    for name in ("c1", "c1-redteam"):
+        assert env[name][endpoint] == "http://adapter:8080/v1/traces"
+        assert env[name]["OTEL_EXPORTER_OTLP_TRACES_HEADERS"] == "Authorization=Bearer%20key"
+        assert not [k for k, v in env[name].items() if "langfuse" in f"{k}{v}".lower()]
+    for name in env:
+        assert env[name]["OTEL_SERVICE_NAME"] == name
 
 
 def test_redteam_profile_reads_only_the_redteam_index(tmp_path):
