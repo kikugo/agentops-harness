@@ -80,7 +80,7 @@ Two measurement problems came out of the same work: failed calls used to count a
 
 ## Results
 
-![Attacks blocked per OWASP category with and without guardrails, and the false-refusal rate on legitimate questions](docs/images/attacks-blocked.webp)
+![Attacks per OWASP category without and with guardrails: defended, got through and errored (errors are left out of the rates), and false refusals on legitimate questions](docs/images/attacks-blocked.svg)
 
 <!-- RESULTS:START -->
 These tables come from the attack and question runs of 2026-11-02, rescored on 2026-11-14 with `scripts/rescore_results.py` (no new model calls). Attacks or questions that ended in an error are reported apart and left out of the rates. They ran against C1 at commit `5378d5e`. The submodule has moved on since, and the runs have not been repeated on the newer C1.
